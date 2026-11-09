@@ -18,8 +18,7 @@ async create(data) {
         color_tag1: data.color_tag1,
         color_tag2: data.color_tag2,
         logo: data.logo || null,
-      })
-      .returning('id');
+      });
 
     // Normalizar id para que sea número o string simple
     const clientId = typeof id === 'object' && id !== null && 'id' in id ? id.id : id;

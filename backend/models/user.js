@@ -38,7 +38,7 @@ const User = {
         "state",
         "type",
         "language",
-        "user_red"
+        db.raw("SUBSTRING_INDEX(email, '@', 1) as user_red")
       )
       .first();
   },
@@ -56,7 +56,7 @@ const User = {
       "last_visit_date",
       "language",
       "registration_date",
-      "user_red"
+      db.raw("SUBSTRING_INDEX(email, '@', 1) as user_red")
     );
     const usersWithFormattedDate = users.map((user) => ({
       ...user,
@@ -147,36 +147,6 @@ const User = {
     }
   },
 
-  // Actualizar auth_provider para usuarios MSAL
-  updateAuthProvider: async (id, provider = "microsoft") => {
-    try {
-      const update = await db("users").where({ id }).update({
-        auth_provider: provider,
-        updated_at: getDateTimeForSQL(),
-      });
-      return update;
-    } catch (error) {
-      console.error("Error actualizando auth_provider:", error);
-      throw error;
-    }
-  },
-
-  // Buscar usuario por email y provider
-  /*findByEmailAndProvider: async (email, provider = 'local') => {
-    return await db("users")
-        .where({ email, auth_provider: provider })
-        .select(
-            "id",
-            "firstname", 
-            "middlename",
-            "lastname",
-            "state",
-            "type",
-            "auth_provider",
-            "user_red"
-        )
-        .first();
-  },*/
 };
 
 module.exports = User;

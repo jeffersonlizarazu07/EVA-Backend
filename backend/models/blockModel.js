@@ -31,8 +31,7 @@ async createBlock(data) {
         block_name: data.nombreBloque,
         percentage: data.ponderacion,
         block_location: data.position,
-      })
-      .returning('id');
+      });
 
     const blockId = typeof id === 'object' && id !== null && 'id' in id ? id.id : id;
 

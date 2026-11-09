@@ -29,9 +29,8 @@ import {
 const Satisfaction = () => {
   const navigate = useNavigate();
   const { t } = useTranslations();
-  const { userType, languageUser, clients, userId } = useContext(UserContext);
+  const { userType, languageUser, clients, clientsLoaded, userId } = useContext(UserContext);
   const { accessToken } = useContext(UserContext);
-  const urlSurveys = `http://localhost:3000/api/clients/surveys?clientIds=${clients}`;
   const [surveys, setSurveys] = useState("");
   const [topSurveys, setTopSurveys] = useState([]);
   const [topForm, setTopForm] = useState([]);
@@ -54,24 +53,31 @@ const Satisfaction = () => {
 
   useEffect(() => {
     scoreXSurvey();
-    cSurveys();
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(cSurveys, 30000); // Cada 30 segundos
+    if (!clientsLoaded) return;
+    if (clients.length === 0) {
+      setSurveys([]);
+      return;
+    }
+
+    const urlSurveys = `http://localhost:3000/api/clients/surveys?clientIds=${encodeURIComponent(clients.join(","))}`;
+    const fetchSurveys = () => {
+      getSurveys(urlSurveys, config)
+        .then(setSurveys)
+        .catch((error) => {
+          console.error("Error fetching survey questions", error);
+        });
+    };
+
+    fetchSurveys();
+    const interval = setInterval(fetchSurveys, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [clients, clientsLoaded]);
 
   const config = {
     withCredentials: true,
-  };
-
-  const cSurveys = function () {
-    getSurveys(urlSurveys, config)
-      .then(setSurveys)
-      .catch((error) => {
-        console.error("Error fetching survey questions", error);
-      });
   };
 
   // traer data con puntages

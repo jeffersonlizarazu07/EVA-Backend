@@ -1,11 +1,8 @@
 const express = require("express");
-const { postLog, getConfig } = require("../controllers/LoginController");
+const { authenticate } = require("../controllers/authController");
 
 const router = express.Router();
 
-// Rutas MSAL
-router.post("/msal-login", postLog);
-router.get("/msal-config", getConfig);
-
+router.post("/login", authenticate);
 
 module.exports = router;

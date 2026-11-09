@@ -13,6 +13,7 @@ const UserProvider = ({ children }) => {
   );
   const [userInfo, setUserInfo] = useState(null);
   const [clients, setClients] = useState([]); // Array de IDs de clientes permitidos
+  const [clientsLoaded, setClientsLoaded] = useState(false);
 
   // Derivar valores del AuthContext
   const userId = user?.backendData?.cdt || user?.backendData?.user?.id_user || "";
@@ -24,8 +25,11 @@ const UserProvider = ({ children }) => {
       if (!userId || !isAuthenticated) {
         setUserInfo(null);
         setClients([]);
+        setClientsLoaded(false);
         return;
       }
+
+      setClientsLoaded(false);
 
       // PEQUEÑO DELAY para asegurar que el token esté guardado y los interceptores configurados
       await new Promise(resolve => setTimeout(resolve, 100));
@@ -49,6 +53,8 @@ const UserProvider = ({ children }) => {
       } catch (err) {
         console.warn("No fue posible cargar los clientes del usuario", err);
         setClients([]);
+      } finally {
+        setClientsLoaded(true);
       }
     };
 
@@ -75,6 +81,7 @@ const UserProvider = ({ children }) => {
         // Compatibilidad con código existente
         accessToken: tokenService.getToken(),
         clients,
+        clientsLoaded,
         setClients,
       }}
     >

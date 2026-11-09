@@ -201,28 +201,28 @@ class AnswerModel {
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_onetofive'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) IN (4,5)
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END IN (4,5)
                THEN 1 ELSE 0 END
         ) AS rango_4_5
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_onetofive'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) = 5
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END = 5
                THEN 1 ELSE 0 END
         ) AS exact_5
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_onetofive'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) = 1
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END = 1
                THEN 1 ELSE 0 END
         ) AS exact_1
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_onetofive'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) IN (1,2)
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END IN (1,2)
                THEN 1 ELSE 0 END
         ) AS rango_1_2
       `),
@@ -231,7 +231,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_onetofive'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) IN (4,5)
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END IN (4,5)
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS csat_rango_4_5
@@ -239,7 +239,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_onetofive'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) = 5
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END = 5
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS csat_exact_5
@@ -247,7 +247,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_onetofive'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) = 1
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END = 1
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS csat_exact_1
@@ -255,7 +255,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_onetofive'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) IN (1,2)
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END IN (1,2)
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS csat_rango_1_2
@@ -265,16 +265,16 @@ class AnswerModel {
         db.raw(`
         (
           SUM(CASE WHEN q.type = 'range_onetofive'
-                   AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) IN (4,5)
+                   AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END IN (4,5)
                    THEN 1 ELSE 0 END)
         + SUM(CASE WHEN q.type = 'range_onetofive'
-                   AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) = 5
+                   AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END = 5
                    THEN 1 ELSE 0 END)
         + SUM(CASE WHEN q.type = 'range_onetofive'
-                   AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) = 1
+                   AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END = 1
                    THEN 1 ELSE 0 END)
         + SUM(CASE WHEN q.type = 'range_onetofive'
-                   AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) IN (1,2)
+                   AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END IN (1,2)
                    THEN 1 ELSE 0 END)
         ) AS csat_total_buckets
       `),
@@ -283,21 +283,21 @@ class AnswerModel {
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_zerototen'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) BETWEEN 9 AND 10
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END BETWEEN 9 AND 10
                THEN 1 ELSE 0 END
         ) AS rango_9_10
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_zerototen'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) BETWEEN 7 AND 8
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END BETWEEN 7 AND 8
                THEN 1 ELSE 0 END
         ) AS rango_7_8
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_zerototen'
-               AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) BETWEEN 0 AND 6
+               AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END BETWEEN 0 AND 6
                THEN 1 ELSE 0 END
         ) AS rango_0_6
       `),
@@ -306,7 +306,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_zerototen'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) BETWEEN 9 AND 10
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END BETWEEN 9 AND 10
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS nps_rango_9_10
@@ -314,7 +314,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_zerototen'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) BETWEEN 7 AND 8
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END BETWEEN 7 AND 8
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS nps_rango_7_8
@@ -322,7 +322,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_zerototen'
-                           AND TRY_CAST(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) AS INT) BETWEEN 0 AND 6
+                           AND CASE WHEN TRIM(CAST(a.answer AS CHAR)) REGEXP '^[+-]?[0-9]+$' THEN CAST(TRIM(CAST(a.answer AS CHAR)) AS SIGNED) END BETWEEN 0 AND 6
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS nps_rango_0_6
@@ -332,14 +332,14 @@ class AnswerModel {
         db.raw(`
         SUM(
           CASE WHEN q.type = 'yes_no'
-               AND UPPER(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX))))) IN ('SÍ','SI','YES','Y','1')
+               AND UPPER(TRIM(CAST(a.answer AS CHAR))) IN ('SÍ','SI','YES','Y','1')
                THEN 1 ELSE 0 END
         ) AS total_si
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'yes_no'
-               AND UPPER(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX))))) IN ('NO','N','NOT','0')
+               AND UPPER(TRIM(CAST(a.answer AS CHAR))) IN ('NO','N','NOT','0')
                THEN 1 ELSE 0 END
         ) AS total_no
       `),
@@ -348,7 +348,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'yes_no'
-                           AND UPPER(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX))))) IN ('SÍ','SI','YES','Y','1')
+                           AND UPPER(TRIM(CAST(a.answer AS CHAR))) IN ('SÍ','SI','YES','Y','1')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS fcr_si
@@ -356,7 +356,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'yes_no'
-                           AND UPPER(LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX))))) IN ('NO','N','NOT','0')
+                           AND UPPER(TRIM(CAST(a.answer AS CHAR))) IN ('NO','N','NOT','0')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS fcr_no
@@ -366,35 +366,35 @@ class AnswerModel {
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_difficulty'
-               AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Muy difícil','5')
+               AND TRIM(CAST(a.answer AS CHAR)) IN ('Muy difícil','5')
                THEN 1 ELSE 0 END
         ) AS muy_dificil
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_difficulty'
-               AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Difícil','4')
+               AND TRIM(CAST(a.answer AS CHAR)) IN ('Difícil','4')
                THEN 1 ELSE 0 END
         ) AS dificil
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_difficulty'
-               AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Ni fácil / ni difícil','3')
+               AND TRIM(CAST(a.answer AS CHAR)) IN ('Ni fácil / ni difícil','3')
                THEN 1 ELSE 0 END
         ) AS ni_facil
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_difficulty'
-               AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Fácil','2')
+               AND TRIM(CAST(a.answer AS CHAR)) IN ('Fácil','2')
                THEN 1 ELSE 0 END
         ) AS facil
       `),
         db.raw(`
         SUM(
           CASE WHEN q.type = 'range_difficulty'
-               AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Muy fácil','1')
+               AND TRIM(CAST(a.answer AS CHAR)) IN ('Muy fácil','1')
                THEN 1 ELSE 0 END
         ) AS muy_facil
       `),
@@ -403,7 +403,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_difficulty'
-                           AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Muy difícil','5')
+                           AND TRIM(CAST(a.answer AS CHAR)) IN ('Muy difícil','5')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS ces_muy_dificil
@@ -411,7 +411,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_difficulty'
-                           AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Difícil','4')
+                           AND TRIM(CAST(a.answer AS CHAR)) IN ('Difícil','4')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS ces_dificil
@@ -419,7 +419,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_difficulty'
-                           AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Ni fácil / ni difícil','3')
+                           AND TRIM(CAST(a.answer AS CHAR)) IN ('Ni fácil / ni difícil','3')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS ces_ni_facil
@@ -427,7 +427,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_difficulty'
-                           AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Fácil','2')
+                           AND TRIM(CAST(a.answer AS CHAR)) IN ('Fácil','2')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS ces_facil
@@ -435,7 +435,7 @@ class AnswerModel {
         db.raw(`
         ROUND(
           100.0 * SUM(CASE WHEN q.type = 'range_difficulty'
-                           AND LTRIM(RTRIM(CAST(a.answer AS NVARCHAR(MAX)))) IN ('Muy fácil','1')
+                           AND TRIM(CAST(a.answer AS CHAR)) IN ('Muy fácil','1')
                            THEN 1 ELSE 0 END)
           / NULLIF(COUNT(*),0), 2
         ) AS ces_muy_facil

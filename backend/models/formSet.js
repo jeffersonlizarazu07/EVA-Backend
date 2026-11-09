@@ -37,20 +37,20 @@ const FormSet = {
                 END as state`),
           "clients.client as client_name",
           db.raw(
-            `(creator.firstname + ' ' + creator.lastname) as created_by_name`
+            `CONCAT(creator.firstname, ' ', creator.lastname) as created_by_name`
           ),
           db.raw(
-            `ISNULL(FORMAT(form_set.updated_date, 'yyyy-MM-dd HH:mm:ss'), 'No actualizada') as formatted_updated_date`
+            `IFNULL(DATE_FORMAT(form_set.updated_date, '%Y-%m-%d %H:%i:%s'), 'No actualizada') as formatted_updated_date`
           ),
           db.raw(
-            `ISNULL(FORMAT(form_set.creation_date, 'yyyy-MM-dd HH:mm:ss'), 'No actualizada') as formatted_creation_date`
+            `IFNULL(DATE_FORMAT(form_set.creation_date, '%Y-%m-%d %H:%i:%s'), 'No actualizada') as formatted_creation_date`
           ),
           db.raw(
-            `ISNULL((updater.firstname + ' ' + updater.lastname), 'No actualizada') as updated_by_name`
+            `IFNULL(CONCAT(updater.firstname, ' ', updater.lastname), 'No actualizada') as updated_by_name`
           ),
           db.raw(`COUNT(monitoring.id) as monitorings_number`),
           db.raw(
-            `ISNULL(CAST(AVG(monitoring.score) AS DECIMAL(10,2)), 0.00) as average_score`
+            `IFNULL(CAST(AVG(monitoring.score) AS DECIMAL(10,2)), 0.00) as average_score`
           )
         );
     } catch (error) {

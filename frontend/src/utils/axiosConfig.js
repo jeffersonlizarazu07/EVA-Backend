@@ -35,9 +35,9 @@ export const setupAxiosInterceptors = (logoutCallback = null) => {
       if (error.response?.status === 401 && !isRedirecting) {
         console.warn(`[AxiosConfig] 401 detectado en: ${error.config?.url}`);
         
-        const publicRoutes = ['/login', '/survey', '/gratitude', '/auth/inactive'];
+        const publicRoutes = ['/survey', '/gratitude', '/auth/inactive'];
         const currentPath = window.location.pathname;
-        const isPublicRoute = publicRoutes.some(route => currentPath.startsWith(route));
+        const isPublicRoute = currentPath === '/' || publicRoutes.some(route => currentPath.startsWith(route));
         
         if (!isPublicRoute) {
           isRedirecting = true;
@@ -48,7 +48,7 @@ export const setupAxiosInterceptors = (logoutCallback = null) => {
             logoutCallback();
           } else {
             console.log('[AxiosConfig] Redirigiendo a login...');
-            window.location.href = '/login';
+            window.location.href = '/';
           }
           
           // Reset flag después de un tiempo

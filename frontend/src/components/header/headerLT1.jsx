@@ -119,7 +119,7 @@ const HeaderLT1 = () => {
     try {
       console.log("[HeaderLT1] Iniciando logout...");
 
-      // Usar el logout del AuthContext que maneja MSAL y tokenService
+      // Usar el logout del AuthContext para limpiar la sesión.
       await authLogout();
 
       // Limpieza adicional de cookies específicas
